@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(-45deg,#ff4e88,#ff758c,#ff7eb3,#ff4e88);
+  background-size:400% 400%;
+  animation:gradientBG 10s ease infinite;
+  color:white;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Sections */
+.section{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  transition:all 0.8s ease;
+  z-index:2;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(0.95);
+}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(25px);
+  padding:30px;
+  border-radius:25px;
+  max-width:500px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 0 50px rgba(255,0,120,0.6);
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(38px,6vw,65px);
+}
+
+p{
+  margin-top:15px;
+  line-height:1.7;
+  font-size:clamp(14px,2.5vw,18px);
+}
+
+button{
+  margin-top:25px;
+  padding:12px 32px;
+  border:none;
+  border-radius:50px;
+  background:white;
+  color:#ff2e63;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.4s;
+  font-size:16px;
+  position:relative;
+  z-index:10;
+}
+
+button:hover{
+  background:#ff2e63;
+  color:white;
+  transform:scale(1.08);
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  width:20px;
+  height:20px;
+  transform:rotate(45deg);
+  pointer-events:none;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:inherit;
+  border-radius:50%;
+}
+
+.heart::before{ top:-50%; }
+.heart::after{ left:-50%; }
+
+/* Sparkle/mini heart */
+.sparkle{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  pointer-events:none;
+}
+
+/* Background floating animation */
+@keyframes floatBackground{
+  0%{
+    transform:translateY(0) rotate(45deg);
+    opacity:0.8;
+  }
+  100%{
+    transform:translateY(-110vh) rotate(45deg);
+    opacity:0;
+  }
+}
+
+/* Button burst animation (explode in all directions) */
+@keyframes burstOut{
+  0%{
+    transform:translate(0,0) scale(1) rotate(45deg);
+    opacity:1;
+  }
+  100%{
+    transform:translate(var(--x), var(--y)) scale(0.5) rotate(var(--r));
+    opacity:0;
+  }
+}
+
+/* Button pulse when clicked */
+@keyframes pulseButton{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+img{
+  width:100%;
+  border-radius:20px;
+  margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div class="section" id="home">
+  <div class="card">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <p>SATHISH💕</p>
+    <button onclick="showSection('love')">💌 Love</button>
+  </div>
+</div>
+
+<!-- LOVE PAGE -->
+<div class="section hidden" id="love">
+  <div class="card">
+    <h1> MyLove 💖</h1>
+    <p>
+      From the moment I met you, my world became brighter ✨
+      Your smile is my happiness and your love is my strength 💕
+    </p>
+    <img src="love.jpg">
+    <button onclick="specialEffect(event)"> LOVE YOU 💕</button>
+  </div>
+</div>
+
+<audio autoplay loop>
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(sec=>{
+    sec.classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+}
+
+/* Background floating hearts */
+function createBackgroundHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+
+  const colors=["#ff4d6d","#ff1493","#ff85a2","#ffffff"];
+  heart.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.bottom="-20px";
+  heart.style.animation="floatBackground "+(Math.random()*5+5)+"s linear forwards";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),10000);
+}
+
+setInterval(createBackgroundHeart,500);
+
+/* Special button effect */
+function specialEffect(e){
+  const btn=e.target;
+
+  // button pulse
+  btn.style.animation="pulseButton 0.5s ease";
+  setTimeout(()=>btn.style.animation="",500);
+
+  const rect=btn.getBoundingClientRect();
+  const centerX=rect.left+rect.width/2;
+  const centerY=rect.top+rect.height/2;
+
+  // burst hearts
+  for(let i=0;i<30;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+
+    const colors=["#ff4d6d","#ff1493","#ff85a2","#ffffff"];
+    heart.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+    const size=Math.random()*14+6;
+    heart.style.width=size+"px";
+    heart.style.height=size+"px";
+
+    heart.style.left=centerX+"px";
+    heart.style.top=centerY+"px";
+
+    const angle=Math.random()*2*Math.PI;
+    const distance=Math.random()*180+50;
+    const rotation=Math.random()*360+"deg";
+
+    heart.style.setProperty('--x',Math.cos(angle)*distance+"px");
+    heart.style.setProperty('--y',Math.sin(angle)*distance+"px");
+    heart.style.setProperty('--r',rotation);
+
+    heart.style.animation="burstOut 1.5s ease-out forwards";
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),1500);
+  }
+
+  // sparkle mini hearts
+  for(let i=0;i<20;i++){
+    const sparkle=document.createElement("div");
+    sparkle.className="sparkle";
+
+    sparkle.style.left=centerX+Math.random()*100-50+"px";
+    sparkle.style.top=centerY+Math.random()*100-50+"px";
+    sparkle.style.width=(Math.random()*5+3)+"px";
+    sparkle.style.height=(Math.random()*5+3)+"px";
+    sparkle.style.opacity=Math.random();
+
+    document.body.appendChild(sparkle);
+    setTimeout(()=>sparkle.remove(),1000+Math.random()*500);
+  }
+}
+</script>
+
+</body>
+</html>
